@@ -9,37 +9,33 @@
   - [1.6. Difference Between Pre and Post:](#16-difference-between-pre-and-post)
   - [1.7. Operator Precedence:](#17-operator-precedence)
   - [1.8. Escape sequence:](#18-escape-sequence)
-- [2. Chapter 2: Operators and Conditional Statement(if-else):](#2-chapter-2-operators-and-conditional-statementif-else)
+- [2. Chapter 2: Operators and Conditional Statement:](#2-chapter-2-operators-and-conditional-statement)
   - [2.1. Operators:](#21-operators)
-  - [2.2. Arithmetic Operators(+, -, \*, /, %):](#22-arithmetic-operators-----)
-  - [2.3. Relational Operators(\>, \<, \>=, \<=, ==, !=):](#23-relational-operators-----)
-  - [2.4. Logical Operators(\&\&, ||, !):](#24-logical-operators--)
-  - [2.5. Conditional Statement:](#25-conditional-statement)
-  - [2.6. If-Else:](#26-if-else)
-  - [2.7. If-Else Ladder:](#27-if-else-ladder)
-  - [2.8. Nested If-Else:](#28-nested-if-else)
-  - [2.9. Ternary Operator:](#29-ternary-operator)
+    - [2.1.1. Arithmetic Operators(+, -, \*, /, %):](#211-arithmetic-operators-----)
+    - [2.1.2. Relational Operators(\>, \<, \>=, \<=, ==, !=):](#212-relational-operators-----)
+    - [2.1.3. Logical Operators(\&\&, ||, !):](#213-logical-operators--)
+  - [2.2. Conditional Statement:](#22-conditional-statement)
+    - [2.2.1. If-Else:](#221-if-else)
+    - [2.2.2. Ternary Operator:](#222-ternary-operator)
 - [3. Chapter 3: Loop:](#3-chapter-3-loop)
   - [3.1. For-Loop:](#31-for-loop)
   - [3.2. While Loop:](#32-while-loop)
   - [3.3. Do-While Loop:](#33-do-while-loop)
   - [3.4. Break and Continue Statement:](#34-break-and-continue-statement)
-  - [3.5. Nested Loop:](#35-nested-loop)
 - [4. Chapter 4: Array:](#4-chapter-4-array)
-  - [4.1. Array Input and Output:](#41-array-input-and-output)
-  - [4.2. Reverse Array Element(Two Pointers Technique):](#42-reverse-array-elementtwo-pointers-technique)
-  - [4.3. Insert Element in Array:](#43-insert-element-in-array)
-  - [4.4. Remove Element from an Array:](#44-remove-element-from-an-array)
-  - [4.5. Array Concatenation:](#45-array-concatenation)
+  - [4.1. Array Operations:](#41-array-operations)
+    - [4.1.1. Reverse Array Element:](#411-reverse-array-element)
+    - [4.1.2. Insert Array Element:](#412-insert-array-element)
+    - [4.1.3. Remove Array Element:](#413-remove-array-element)
+    - [4.1.4. Array Concatenation:](#414-array-concatenation)
 - [5. Chapter 5: 2D Array:](#5-chapter-5-2d-array)
-  - [5.1. 2D Array Input and Output:](#51-2d-array-input-and-output)
 - [6. chapter 6: String:](#6-chapter-6-string)
-  - [6.1. `get()/puts()` and `fgets()/fputs()` functions:](#61-getputs-and-fgetsfputs-functions)
-  - [6.2. Length of a string:](#62-length-of-a-string)
-  - [6.3. String Copy:](#63-string-copy)
-  - [6.4. String Lexicographical Comparison:](#64-string-lexicographical-comparison)
-  - [6.5. String Concatenation:](#65-string-concatenation)
-  - [6.6. Counting or Frequency String:](#66-counting-or-frequency-string)
+  - [6.1. String Operations:](#61-string-operations)
+    - [6.1.1. Length of a string:](#611-length-of-a-string)
+    - [6.1.2. String Copy:](#612-string-copy)
+    - [6.1.3. String Lexicographical Comparison:](#613-string-lexicographical-comparison)
+    - [6.1.4. String Concatenation:](#614-string-concatenation)
+    - [6.1.5. Counting or Frequency String:](#615-counting-or-frequency-string)
 - [7. Chapter 7: Function:](#7-chapter-7-function)
   - [7.1. Different Way to Write a Function:](#71-different-way-to-write-a-function)
   - [7.2. Common Library Functions:](#72-common-library-functions)
@@ -57,6 +53,7 @@
 
 ```c
 #include <stdio.h> 
+
 int main() { 
     
     printf("Hello World"); // Hello World 
@@ -65,14 +62,11 @@ int main() {
 }
 ```
 
-Behind the Code:
-- `#include <stdio.h>`: It is a preprocessor directive. It tells the preprocessor to include the contents of the stdio.h file before the actual compilation of the program.
-  - Preprocessor: A program/tool that processes the source code before the actual compilation begins.
-  - Directive: A special instruction for the preprocessor. Directives start
-  with the # symbol. Common examples are #include, #define, #ifdef etc.
-- `int main()`: The main() function is the starting point of every C program. No matter how much code we write, program execution starts from the main() function. 
-  - `printf("Hello World");`: printf() function is used to display output on the screen. Its comes from `<stdio.h>` library.
-  - `return 0;`: return sends a value back from the function and 0 in the main function usually means the program finished successfully. 
+Note:
+- `#include <stdio.h>`: It is a preprocessor directive that tells the preprocessor to include the contents of the stdio.h header file before compilation. This header provides declarations for standard input/output functions, such as printf() and scanf().
+  - Preprocessor: A program that processes the source code before the actual compilation begins.
+  - Directive: A special instruction for the preprocessor. Directives start with the # symbol. Common examples are #include, #define, #ifdef etc.
+- `int main()`: The main() function is the starting point of the program.
 
 ## 1.2. Comments:
 
@@ -93,8 +87,7 @@ int main()
 ```
 
 ## 1.3. Data Types and Variables:
-- Data Types: 
-A data type defines what kind of data a variable can store.
+- Data Types: A data type defines what kind of data a variable can store.
 
 | Data Type       | Examples                        | Format Specifier                |
 | --------------- | ------------------------------- | ------------------------------- |
@@ -129,15 +122,15 @@ int main() {
     char myChar = 'a'; 
     bool myBool = true; 
  
-    printf("myInt: %d\n", myInt); // 2147483647
-    printf("myLongLongInt: %lld\n", myLongLongInt); // 9223372036854775807 
-    printf("myFloat: %f\n", myFloat); // 1.123456
-    printf("myFloat: %.2f\n", myFloat); // 1.12
-    printf("myDouble: %.15lf\n", myDouble); // 1.123456789123450
-    printf("myChar: %c\n", myChar); // a
-    printf("myBool: %d\n", myBool); // 1 (true)
+    printf("myInt: %d\n", myInt); // myInt: 2147483647 
+    printf("myLongLongInt: %lld\n", myLongLongInt); // myLongLongInt: 9223372036854775807
+    printf("myFloat: %f\n", myFloat); // myFloat: 1.123456
+    printf("myFloat: %.2f\n", myFloat); // myFloat: 1.12
+    printf("myDouble: %.15lf\n", myDouble); // myDouble: 1.123456789123450
+    printf("myChar: %c\n", myChar); // myChar: a
+    printf("myBool: %d\n", myBool); // myBool: 1
  
-    return 0; 
+    return 0;
 }
 ```
 
@@ -148,7 +141,7 @@ Easy To Remember:
 - long long int = `10^18` = `it allows up to approximately 19 digits`
 - float = `10^6` = `it allows up to approximately 7 digits precision (1.123456 = 7 digits)`
 - double = `10^14` = `it allows up to approximately 15 digits precision (1.12345678912345 = 15 digits)`
-- char = `-128 to 127 (65 = A, 90 = Z, 97 = a, 122 = z)`
+- char = `-128 to +127 (65 = A, 90 = Z, 97 = a, 122 = z)`
 
 Full Explanation:
 - Int = 4 bytes = 32 bits = 2^32 = 4,294,967,296 = −2,147,483,648 to 2,147,483,647 = `10^9` = `it allows up to approximately 10 digits` 
@@ -165,30 +158,6 @@ Note:
 - 1024 MB = 1GB
 - 1024 GB = 1 TB
 
-```c
-#include <stdio.h>
-#include <limits.h>
-#include <float.h>
-
-int main(){
-    printf("int: %d bytes, range %d to %d\n",
-           sizeof(int), INT_MIN, INT_MAX); // int: 4 bytes, range -2147483648 to 2147483647
-
-    printf("long long int: %d bytes, range %lld to %lld\n",
-           sizeof(long long int), LLONG_MIN, LLONG_MAX); // long long int: 8 bytes, range -9223372036854775808 to 9223372036854775807
-
-    printf("float: %d bytes, range %e to %e\n",
-           sizeof(float), -FLT_MAX, FLT_MAX); // float: 4 bytes, range -3.402823e+38 to 3.402823e+38
-
-    printf("double: %d bytes, range %e to %e\n",
-           sizeof(double), -DBL_MAX, DBL_MAX); // double: 8 bytes, range -1.797693e+308 to 1.797693e+308
-
-    printf("char: %d bytes, range %d to %d\n",
-           sizeof(char), CHAR_MIN, CHAR_MAX); // char: 1 bytes, range -128 to 127
- 
-    return 0;
-}
-```
 
 ## 1.5. How to Take Input:
 
@@ -200,9 +169,9 @@ int main()
     float myFloat;
     char myChar;
 
-    scanf("%d", &myInt); // & = address of operator or ampersand operator. Its gives the memory address of the variable.
+    scanf("%d", &myInt); 
     scanf("%f", &myFloat);
-    scanf(" %c", &myChar); //The space before %c to consume any leftover newline character
+    scanf(" %c", &myChar); // space before %c to consume any leftover newline character
 
     printf("Integer: %d\n", myInt);
     printf("Float: %f\n", myFloat);
@@ -213,50 +182,12 @@ int main()
 }
 ```
 
-Alternatively, We can also use `getchar()` and `putchar()` functions to take input and output for single character only.
-
-```c
-#include <stdio.h>
-
-int main()
-{
-    printf("%c\n", getchar());
-
-    return 0;
-}
-```
-
-
-```c
-#include <stdio.h>
-
-int main()
-{
-    putchar(getchar()); 
-
-    return 0;
-}
-```
-
-```c
-#include <stdio.h>
-int main()
-{
-    char myChar;
-    myChar = getchar();
-    putchar(myChar);
-
-    return 0;
-}
-```
+Note: 
+-  `&` = address of operator or ampersand operator. Its gives the memory address of the variable.
 
 ## 1.6. Difference Between Pre and Post:
-`Pre (++i/--i):` First increments/decrements the value, then assigns it.
+- `Pre (++i/--i):` First increments/decrements the value, then assigns it.
 
-`Post (i++/i--):` First assigns the value, then increments/decrements.
-
-
-- Pre: 
 ```c
 #include <stdio.h>
 int main(){
@@ -270,7 +201,8 @@ int main(){
 }
 ```
 
-- Post: 
+- `Post (i++/i--):` First assigns the value, then increments/decrements.
+
 ```c
 #include <stdio.h>
 int main(){
@@ -350,9 +282,10 @@ int main()
 ```
 ![alt text](./images/escape-sequence-otuput-2.png)
 
-# 2. Chapter 2: Operators and Conditional Statement(if-else):
+# 2. Chapter 2: Operators and Conditional Statement:
+
 ## 2.1. Operators: 
-## 2.2. Arithmetic Operators(+, -, *, /, %):
+### 2.1.1. Arithmetic Operators(+, -, *, /, %):
 
 ```c
 #include <stdio.h>
@@ -382,15 +315,15 @@ int main()
     int quotient = a / b;
     int remainder = a % b;
 
-    printf("%d / %d = %d\n", a, b, quotient);
-    printf("%d %% %d = %d\n", a, b, remainder);
+    printf("%d / %d = %d\n", a, b, quotient); // 7 / 2 = 3
+    printf("%d %% %d = %d\n", a, b, remainder); // 7 % 2 = 1
 
     return 0;
 }
 ```
 
-![alt text](./images/ARETHMETIC-OPERATOR-OUTPTU.png)
 ![alt text](./images/divistion.png)
+
 - Dividend = 7 (যাকে ভাগ করা হবে)
 - Divisor = ২ (যা দিয়ে ভাগ করা হবে)
 - Quotient = 3 (ভাগফল)
@@ -398,7 +331,7 @@ int main()
 
 Note: ভাগ এর ক্ষেত্রে সব সময় Dividend বড় হতে হবে।
 
-## 2.3. Relational Operators(>, <, >=, <=, ==, !=):
+### 2.1.2. Relational Operators(>, <, >=, <=, ==, !=):
 
 ```c
 #include <stdio.h>
@@ -419,7 +352,7 @@ int main()
 }
 ```
 
-## 2.4. Logical Operators(&&, ||, !):
+### 2.1.3. Logical Operators(&&, ||, !):
 
 ```c
 #include <stdio.h>
@@ -461,8 +394,8 @@ int main()
 // note: Any value other than 0 is considered true, and 0 is considered false.
 ```
 
-## 2.5. Conditional Statement: 
-## 2.6. If-Else:
+## 2.2. Conditional Statement: 
+### 2.2.1. If-Else:
 - syntax:
 
 ```c
@@ -473,44 +406,27 @@ Else{
 	Statement 2;
 }
 ```
-## 2.7. If-Else Ladder:
-- Syntax:
 
 ```c
-If(condition == ture){
-	Statement 1;
-}
-Else if(condition == ture){
-	Statement 2;
-}
-Else if(condition == ture){
-	Statemtn 3;
-}
-Else{
-	Statement 4;
+#include <stdio.h>
+
+int main(){
+    int num;
+    scanf("%d", &num);
+
+    if(num % 2 == 0){
+        printf("Even");
+    }
+    else{
+        printf("Odd");
+    }
+
+    return 0;
 }
 ```
 
-## 2.8. Nested If-Else:
 
-- Syntax:
-
-```c
-If(condition == ture){
-	Statement 1;
-	If(condition == ture){
-		Statement 2;
-	}
-	Else{
-		Statement 3;
-	}
-}
-Else{
-	Statement 4;
-}
-```
-
-## 2.9. Ternary Operator:
+### 2.2.2. Ternary Operator:
 The ternary operator is a shorthand way of writing an if-else statement. 
 
 Syntax: 
@@ -521,7 +437,7 @@ condition ? expression_if_true : expression_if_false;
 ```c
 #include <stdio.h>
 
-int main(void) {
+int main() {
     int num;
     scanf("%d", &num);
 
@@ -617,7 +533,6 @@ int main()
 ```
 
 ## 3.4. Break and Continue Statement:
-Note:
 - Break = Stop
 - Continue = Skip
 
@@ -657,127 +572,19 @@ int main()
 }
 ```
 
-## 3.5. Nested Loop:
-
-Nested loop = loop inside another loop.
-
-- Syntax: 
-
-```c
-for(initialization; condition; increment/decrement) {
-    for(initialization; condition; increment/decrement) {
-        Statement;
-        for(initialization; condition; increment/decrement) {
-            Statement;
-            ........................
-            ........................
-        }
-    }
-}
-```
-
-```c
-#include <stdio.h>
-
-int main()
-{
-    int n;
-    scanf("%d", &n);
-
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = 0; j <= i; j++)
-        {
-            printf("*");
-        }
-        printf("\n");
-    }
-
-        return 0;
-}
-```
-![alt text](./images/pattern-1.png)
-
 # 4. Chapter 4: Array:
 An array is a variable that can store multiple values of the same data type.
 
-```c
-#include <stdio.h>
-
-int main()
-{
-    int arr1[5] = {1, 2, 3, 4, 5}; 
-    int arr2[] = {1, 2, 3, 4, 5}; 
-
-    for (int i = 0; i < 5; i++)
-    {
-        printf("%d ", arr1[i]); // 1 2 3 4 5
-    }
-
-    for (int i = 0; i < 5; i++)
-    {
-        printf("%d ", arr2[i]); // 1 2 3 4 5
-    }
-
-    return 0;
-}
-```
-
 ![alt text](./images/array.png)
 
-## 4.1. Array Input and Output: 
+Syntax:
 
 ```c
-#include <stdio.h>
-
-int main()
-{
-    int arr[5];
-
-    arr[0] = 10;
-    arr[1] = 20;
-    arr[2] = 30;
-    arr[3] = 40;
-    arr[4] = 50;
-
-    printf("%d %d %d %d %d", arr[0], arr[1], arr[2], arr[3], arr[4]); // 10 20 30 40 50
-
-    return 0;
-}
+data_type array_name[3] = {value1, value2, value3}; 
+data_type array_name[] = {value1, value2, value3, ...};
 ```
 
 ```c
-#include <stdio.h>
-
-int main()
-{
-    int arr[5];
-    scanf("%d %d %d %d %d", &arr[0], &arr[1], &arr[2], &arr[3], &arr[4]);
-
-    printf("%d %d %d %d %d", arr[0], arr[1], arr[2], arr[3], arr[4]); // 10 20 30 40 50
-
-    return 0;
-}
-```
-
-```c
-#include <stdio.h>
-
-int main()
-{
-    int arr[5] = {10, 20, 30, 40, 50};
-
-    for (int i = 0; i < 5; i++)
-    {
-        printf("%d ", arr[i]);
-    }
-
-    return 0;
-}
-```
-
-```c
-// most of the time we use this method to take input and output an array.
 #include <stdio.h>
 
 int main()
@@ -801,14 +608,17 @@ int main()
 
 ![alt text](./images/array2.png)
 
-## 4.2. Reverse Array Element(Two Pointers Technique):
+## 4.1. Array Operations:
+
+### 4.1.1. Reverse Array Element:
 ![alt text](./images/Array3.png)
+
+- Normal Method:
 
 ```c
 #include <stdio.h>
 
-int main()
-{
+int main(){
     int n;
     scanf("%d", &n);
     int arr[n];
@@ -818,15 +628,47 @@ int main()
         scanf("%d", &arr[i]);
     }
 
-    int i = 0, j = n - 1;
-
-    while (i < j)
+    for (int i = n - 1; i >= 0; i--)
     {
-        int temp = arr[i];
-        arr[i] = arr[j];
-        arr[j] = temp;
-        i++;
-        j--;
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}
+```
+
+![alt text](./images/array4.png)
+
+- Two Pointer Method:
+
+![alt text](./images/two-pointer-technique.png)
+
+```c
+#include <stdio.h>
+
+int main()
+{
+    int n;
+    scanf("%d", &n);
+
+    int arr[n];
+
+    for (int i = 0; i < n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    int left = 0;
+    int right = n - 1;
+
+    while (left < right){
+        // Swap elements
+        int temp = arr[left];
+        arr[left] = arr[right];
+        arr[right] = temp;
+
+        left++;
+        right--;
     }
 
     for (int i = 0; i < n; i++)
@@ -837,20 +679,22 @@ int main()
     return 0;
 }
 ```
-![alt text](./images/array4.png)
-![alt text](./images/array5.png)
 
-## 4.3. Insert Element in Array:
-![alt text](./images/array6.png)
+![alt text](./images/array4.png)
+
+
+### 4.1.2. Insert Array Element:
+
+![alt text](./images/insert-array-element.png)
 
 ```c
 #include <stdio.h>
 
 int main()
 {
-    int arr[6] = {10, 20, 30, 40, 50}; // here 6 is the array size
+    int arr[6] = {10, 20, 30, 40, 50}; 
 
-    arr[5] = arr[4]; // here 5 is the array index
+    arr[5] = arr[4]; 
     arr[4] = arr[3];
     arr[3] = arr[2];
     arr[2] = arr[1];
@@ -868,37 +712,39 @@ int main()
 ```c
 #include <stdio.h>
 
-int main()
-{
+int main() {
     int n;
     scanf("%d", &n);
+
     int arr[n + 1];
-    for (int i = 0; i < n; i++)
-    {
+
+    for(int i = 0; i < n; i++){
         scanf("%d", &arr[i]);
     }
 
-    int idx, ele;
-    scanf("%d %d", &idx, &ele);
-    for (int i = n; i > idx; i--)
-    {
+    int index, element;
+    scanf("%d %d", &index, &element);
+    
+    for(int i = n; i > index; i--){
         arr[i] = arr[i - 1];
     }
-    arr[idx] = ele;
 
-    for (int i = 0; i <= n; i++)
-    {
-        printf("%d ", arr[i]); 
+    arr[index] = element;
+
+    for(int i = 0; i <= n; i++){
+        printf("%d ", arr[i]);
     }
 
     return 0;
 }
 ```
+
 ![alt text](./images/array7.png)
 
 
-## 4.4. Remove Element from an Array:
-![alt text](./images/array8.png)
+### 4.1.3. Remove Array Element:
+
+![alt text](./images/remove-array.png)
 
 ```c
 #include <stdio.h>
@@ -922,26 +768,24 @@ int main()
 ```c
 #include <stdio.h>
 
-int main()
-{
+int main() {
     int n;
     scanf("%d", &n);
+
     int arr[n];
-    for (int i = 0; i < n; i++)
-    {
+
+    for(int i = 0; i < n; i++){
         scanf("%d", &arr[i]);
     }
 
-    int idx;
-    scanf("%d", &idx);
+    int index;
+    scanf("%d", &index);
 
-    for (int i = idx; i < n - 1; i++)
-    {
+    for(int i = index; i < n - 1; i++){
         arr[i] = arr[i + 1];
     }
 
-    for (int i = 0; i < n - 1; i++)
-    {
+    for(int i = 0; i < n - 1; i++){
         printf("%d ", arr[i]);
     }
 
@@ -952,43 +796,38 @@ int main()
 ![alt text](./images/array9.png)
 
 
-
-## 4.5. Array Concatenation:
-![alt text](./images/array10.png)
+### 4.1.4. Array Concatenation:
+![alt text](./images/array-concatenation.png)
 
 ```c
 #include <stdio.h>
 
-int main()
-{
+int main() {
     int n;
     scanf("%d", &n);
     int a[n];
-    for (int i = 0; i < n; i++)
-    {
+    for(int i = 0; i < n; i++){
         scanf("%d", &a[i]);
     }
 
     int m;
     scanf("%d", &m);
     int b[m];
-    for (int i = 0; i < m; i++)
-    {
+    for(int i = 0; i < m; i++){
         scanf("%d", &b[i]);
     }
 
     int ab[n + m];
-    for (int i = 0; i < n; i++)
-    {
+
+    for(int i = 0; i < n; i++){
         ab[i] = a[i];
     }
-    for (int i = 0; i < m; i++)
-    {
-        ab[n + i] = b[i];
+
+    for(int i = n; i < n + m; i++){
+        ab[i] = b[i - n];
     }
 
-    for (int i = 0; i < n + m; i++)
-    {
+    for(int i = 0; i < n + m; i++){
         printf("%d ", ab[i]);
     }
 
@@ -1008,18 +847,16 @@ data_type array_name[rows][columns];
 
 ```c
 #include <stdio.h>
-int main()
-{
+
+int main(){
     int arr[3][2] = {
         {1, 2}, 
         {3, 4}, 
         {5, 6}
     }; // 3 rows and 2 columns
 
-    for (int i = 0; i < 3; i++)
-    {
-        for (int j = 0; j < 2; j++)
-        {
+    for (int i = 0; i < 3; i++){
+        for (int j = 0; j < 2; j++){
             printf("%d ", arr[i][j]);
         }
         printf("\n");
@@ -1031,7 +868,6 @@ int main()
 
 ![alt text](./images/2d-array.png)
 
-## 5.1. 2D Array Input and Output:
 
 ```c
 #include <stdio.h>
@@ -1068,149 +904,135 @@ int main()
 
 
 # 6. chapter 6: String:
-In c, a string is a characters array terminated by a null character `\0`. 
+![alt text](./images/C%20String%20Character%20Array%20Diagram.png)
+
+In c, a string is a characters array terminated by a null character ('\0').
 
 Note: 
 - C uses character arrays to represent strings because it has no built-in string data type.
-- The null character ('\0') marks the end of a string. Therefore, a string of length N requires N + 1 elements, where N is the number of characters and +1 is for the null character.
-- `{'t','a','m','i','m'}` = `"tamim"`
-- We can use `%s` format specifier is used to take input and output a string.
-
-```c
-#include <stdio.h>
-int main(){
-    char str[6] = {'t','a','m','i','m','\0'};
-
-    printf("%c%c%c%c%c", str[0], str[1], str[2],str[3],str[4]); // tamim
-
-    for(int i = 0; i < 5; i++){
-        printf("%c", str[i]); // tamim
-    }
-
-    return 0;
-}
-```
-
-```c
-#include <stdio.h>
-int main(){
-    char str[6] = "tamim";  // string extra feature
-    for(int i = 0; i < 5; i++){
-        printf("%c", str[i]); // tamim
-    }
-    return 0;
-}
-```
+- The null character ('\0') marks the end of a string. 
+- Below all are equivalent ways to define a string in C:
+    - `char str[6] = {'t','a','m','i','m', '\0'}`
+    - `char str[6] = {'t','a','m','i','m'}`
+    - `char str[6] = "tamim"`
+    - `char str[6] = "tamim\0"` 
+- We can also use `%s` format specifier to take input and output for string.
 
 ```c
 #include <stdio.h>
 
-int main(){
-    // char str[5] = "tamim"; // Garbage value will be printed after the string because we didn't add the null character `\0` at the end of the string.
-    char str[6] = "tamim"; // string extra feature (we will use this method most of the time)
-    // or
-    char str[6] = "tamim\0"; // string extra feature
-    // or
-    char str[6] = {'t','a','m','i','m','\0'}; // string extra feature
-    
-    printf("%s", str);
-    
-    return 0;
-}
-```
-
-```c
-#include <stdio.h>
-int main(){
+int main() {
     char str[6];
+
+    for(int i = 0; i < 5; i++){
+        scanf("%c", &str[i]);
+    }
+
+    for(int i = 0; i < 5; i++){
+        printf("%c", str[i]);
+    }
+
+    return 0;
+}
+```
+
+![alt text](./images/string1.png)
+
+```c
+#include <stdio.h>
+
+int main(){
+    char str[100];
+    
     scanf("%s", str);
+    
     printf("%s", str); 
 }
 ```
 
-Note: Above code has a problem. This code doesn’t take space as an input.  Here scanf() count space as her ending. To solve this problem we can use `gets()` or `fgets()` function.
+![alt text](./images/string1.png)
 
+Note: Both of the above code have a problem. They can’t take space as an input. To take space as an input we can use `get()` or `fgets()` functions.
 
-## 6.1. `get()/puts()` and `fgets()/fputs()` functions:
-This function is an alternative to scanf() and printf() functions. These functions are only used to read and write strings.
-
-- gets() and puts() = gets() reads a string from the user (unsafe), and puts() prints a string by adding an additional newline.
+| Function | Purpose | Newline Behavior |
+|---|---|---|
+| `gets()` | String input | Does not store `\n` |
+| `puts()` | String output | Automatically adds `\n` |
+| `fgets()` | String input | Stores `\n` if read |
+| `fputs()` | String output | Does not automatically add `\n` |
 
 ```c
 #include <stdio.h>
+
 int main() {
     char str[100];
-    printf("Enter a string: ");
-    gets(str);  
-    puts("You entered: ");
-    puts(str);  
+    
+    gets(str); // {'h','e','l','l','o', ' ', 'w', 'o', 'r', 'l', 'd', '\0'} 
+
+    puts(str); 
+    
     return 0;
 }
 ```
 
-```c
-#include <stdio.h>
-int main(){
-    char str[12];
-    gets(str);
-    printf("%s", str);
-}
-```
+![alt text](./images/string2.png)
 
-- fgets() and fputs() = fgets() reads a string from the user safely, and fputs() prints a string without adding a newline.  
 
 ```c
 #include <stdio.h>
+
 int main() {
     char str[100];
-    printf("Enter a string: ");
-    fgets(str, sizeof(str), stdin);  // Safely reading a string
-    fputs("You entered: ", stdout);  // Printing the prompt
-    fputs(str, stdout);  // Printing the string without an automatic newline
+    
+    fgets(str, sizeof(str), stdin);  // {''h','e','l','l','o', ' ', 'w', 'o', 'r', 'l', 'd', '\n', '\0'} 
+
+    fputs(str, stdout);
+
     return 0;
 }
 ```
 
-```c
-#include <stdio.h>
-int main(){
-    char str[12];
-    fgets(str,12,stdin);
-    printf("%s", str);
-}
-```
+![alt text](./images/string-output2.png)        
 
-## 6.2. Length of a string:
+Note: `fgets()` is the new and safer way to take string input because it allows you to specify the maximum number of characters to read, preventing buffer overflow. 
 
-![alt text](./images/C%20String%20Character%20Array%20Diagram.png)
+## 6.1. String Operations:
+### 6.1.1. Length of a string:
 
 ```c
 #include <stdio.h>
+
 int main(){
     char str[100];
     scanf("%s", str);
-    //scanf(“%s   “, str);    error
     
     int i = 0;
     int count = 0;
+
     while(str[i] != '\0'){
         count++;
         i++;
     }
+  
     printf("%d", count);
+  
     return 0;
 }
 ```
 
 ```c
 #include<stdio.h>
+
 int main(){
     char str[100];
     scanf("%s", str);
+
     int count = 0;
+    
     for(int i = 0; str[i] != '\0'; i++){
         count++;
     }
+    
     printf("%d", count);
 
     return 0;
@@ -1220,45 +1042,60 @@ int main(){
 ```c
 #include <stdio.h>
 #include <string.h>
+
 int main(){
     char str[100];
+
     scanf("%s", str);
+
     printf("%d", strlen(str));
+
     return 0;
 }
 ```
 
-## 6.3. String Copy:
+![alt text](./images/length-of-string.png)
 
-![alt text](./images/string-copy.png)
+### 6.1.2. String Copy:
+
+![alt text](./images/string-copy2.png)
 
 ```c
 #include <stdio.h>
 #include <string.h>
+
 int main(){
     char str1[100], str2[100];
     scanf("%s %s", str1, str2);
+
     for(int i = 0; i <= strlen(str2); i++){
         str1[i] = str2[i];
     }
+    
     printf("%s %s", str1, str2);
+
+    return 0;
 }
 ```
 
 ```c
 #include <stdio.h>
 #include <string.h>
+
 int main(){
     char str1[100], str2[100];
     scanf("%s %s", str1, str2);
+
     strcpy(str1,str2);
+
     printf("%s %s", str1, str2);
+    
+    return 0;
 }
 ```
 
-## 6.4. String Lexicographical Comparison:
-Explanation:
-  
+### 6.1.3. String Lexicographical Comparison:
+
 ```
 apple < apply
 apple < applicant
@@ -1268,35 +1105,15 @@ abd < abde
 abd == abd
 abc < edf
 abcd < adef
-
-so here we get 4 cases: 
-
-Case 1: if both strings have reached their end (\0) at the same time it means they are the same.
-Case 2: If str1 ends first (reaches \0 before str2), it means that str1 is shorter than `str2
-Case 3: If str2 ends first (reaches \0 before str1), it means that str2 is shorter than str1.
-Case 4: If the characters at the current position are the same, we move to the next character by incrementing i.
-Case 5: If str1 is less than str2, it means that str1 is shorter than str2
-Case 6: If str2 is less than str1, it means that str2 is shorter than str1
-
 ```
-
-pseudo code: 
-
-```
-str1[i] == '\0' && str2[i] == '\0'---> str1 and str2 are same
-str1[i] == '\0' ---> str1 is small
-str2[i] == '\0' ---> str2 is small
-str1[i] == str2[i] ---> i++
-str1[i] < str2[i] ---> str1 is small
-str2[i] < str1[i] ---> str2 is small
-```
-
 
 ```c
 #include <stdio.h>
+
 int main(){
     char str1[100], str2[100];
     scanf("%s %s", str1, str2);
+
     int i = 0;
 
     while(1){
@@ -1311,6 +1128,7 @@ int main(){
             printf("str1 is smaller");
             break;
         }
+
         // case 3
         else if(str2[i] == '\0'){
             printf("str2 is smaller");
@@ -1318,20 +1136,59 @@ int main(){
         }
 
         // case 4
-        if(str1[i] == str2[i]){
-            i++;
-        }
-        // case 5
         else if(str1[i] < str2[i]){
             printf("str1 is smaller");
             break;
         }
-        // case 6
+
+        // case 5
         else if(str2[i] < str1[i]){
             printf("str2 is smaller");
             break;
         }
+
+        // else if(str1[i] == str2[i]){
+        //     i++;
+        // }
+
+        i++;
+
     }
+    
+    return 0;
+}
+```
+
+```c
+#include <stdio.h>
+
+int main(){
+    char str1[100], str2[100];
+
+    scanf("%s %s", str1, str2);
+
+    int i = 0;
+
+    while (1) {
+        if (str1[i] != str2[i]) {
+            if (str1[i] > str2[i]) {
+                printf("%s is greater\n", str1);
+            }
+            else {
+                printf("%s is smaller\n", str1);
+            }
+
+            break;
+        }
+
+        if (str1[i] == '\0') {
+            printf("Both strings are equal\n");
+            break;
+        }
+
+        i++;
+    }
+
     return 0;
 }
 ```
@@ -1339,11 +1196,13 @@ int main(){
 ```c
 #include <stdio.h>
 #include <string.h>
+
 int main(){
     char str1[100], str2[200];
     scanf("%s %s", str1, str2);
 
     int check = strcmp(str1, str2);
+
     if(check < 0){
         printf("str1 is small");
     }
@@ -1353,36 +1212,44 @@ int main(){
     else{
         printf("Str1 == str2");
     }
+
     return 0;
 }
 ```
 
-Note: here strcmp(str1,str2) function return 3 values:
-1.	Value of strcmp == 0 ---> str1 == str2
-2.	Value of strcmp < 0 --->str1 is small
-3.	Value of strcmp > 0 ---> str2 is small
+Note: here strcmp(str1,str2) function return 3 values: 
+- 0 if both strings are equal
+- a negative value if str1 is less than str2
+- a positive value if str1 is greater than str2
 
-## 6.5. String Concatenation:
+### 6.1.4. String Concatenation:
 
-![alt text](./images/C%20String%20Concatenation%20Infographic.png)
+![alt text](./images/string-concatination.jpg)
 
 ```c
 #include <stdio.h>
 #include <string.h>
+
 int main(){
     char str1[100], str2[100];
+
     scanf("%s %s", str1, str2);
 
-    char str[strlen(str1) + strlen(str2)];
+    int len1 = strlen(str1);
+    int len2 = strlen(str2);
 
-    for(int i = 0; i < strlen(str1); i++){
-        str[i] =str1[i];
-    }
-    for(int i = 0; i <= strlen(str2); i++){
-        str[strlen(str1) + i] = str2[i];
+    char str3[len1 + len2 + 1];
+
+    for (int i = 0; i < len1; i++){
+        str3[i] = str1[i];
     }
 
-    printf("%s", str);
+    for (int i = 0; i <= len2; i++){
+        str3[len1 + i] = str2[i];
+    }
+
+    printf("%s", str3);
+
     return 0;
 }
 ```
@@ -1390,15 +1257,20 @@ int main(){
 ```c
 #include <stdio.h>
 #include <string.h>
+
 int main(){
-    char a[200], b[100];
-    scanf("%s %s", a,b);
-    int len_a = strlen(a);
-    for(int i = 0; i <= strlen(b); i++){
-        a[len_a] = b[i];
-        len_a++;
+    char str1[200], str2[100];
+    scanf("%s %s", str1, str2);
+
+    int len1 = strlen(str1);
+    int len2 = strlen(str2);
+
+    for(int i = 0; i <= len2; i++){
+        str1[len1 + i] = str2[i];
     }
-    printf("%s", a);
+    
+    printf("%s", str1);
+    
     return 0;
 }
 ```
@@ -1406,25 +1278,32 @@ int main(){
 ```c
 #include <stdio.h>
 #include <string.h>
+
 int main(){
-    char a[200], b[100];
-    scanf("%s %s", a,b);
-    strcat(a,b);
-    printf("%s", a); // printf("%s", strcat(a, b));
+    char str1[200], str2[100];
+
+    scanf("%s %s", str1, str2);
+
+    strcat(str1, str2);
+
+    printf("%s", str1);
+
     return 0;
 }
 ```
 
-## 6.6. Counting or Frequency String:
+### 6.1.5. Counting or Frequency String:
 ![alt text](./images/counting.png)
 
 ```c
 #include <stdio.h>
 #include <string.h>
+
 int main(){
     char str[100];
     scanf("%s", str);
-    int cnt[26] = {0};
+
+    int cnt[26] = {0};  
 
     for(int i = 0; i < strlen(str); i++){
         cnt[str[i] - 'a']++;  // or str[i] - 97; 
@@ -1442,9 +1321,11 @@ int main(){
 ```c
 #include <stdio.h>
 #include <string.h>
+
 int main(){
     char str[100];
     scanf("%s", str);
+
     int cnt[26] = {0};
 
     for(int i = 0; i < strlen(str); i++){
@@ -1466,15 +1347,18 @@ int main(){
 ```c
 #include <stdio.h>
 #include <string.h>
+
 int main(){
     char str[100];
     scanf("%s", str);
+
     int cnt[26] = {0};
 
     for(int i = 0; i < strlen(str); i++){
         int value = str[i] - 'a';
         cnt[value]++;
     }
+    
     for(int i = 0; i < strlen(str); i++){
         int value = str[i] - 97;
         if(cnt[value] != 0){
@@ -1482,12 +1366,13 @@ int main(){
         }
         cnt[value] = 0;
     }
+    
     return 0;
 }
 ```
 
 # 7. Chapter 7: Function:
-A Function is a block of code that perform a specific task when it is called.
+A Function is a reusable block of code designed to perform a specific task when it is called.
 
 Syntax:
 ```c
@@ -1502,12 +1387,14 @@ return_type function_name(parameters type and name) {
 
 int sum(int a, int b) {
     int summation = a + b;
+
     return summation;
 }
 
 int main() {
     int result = sum(5, 10);
     printf("Sum: %d", result);
+    
     return 0;
 }
 ```
@@ -1565,6 +1452,7 @@ int main() {
 
 ```c
 #include <stdio.h>
+
 void sum() {
     int a = 5, b = 10;
     int summation = a + b;
@@ -1811,6 +1699,7 @@ int main() {
 ```
 
 ![alt text](./images/recursion1.png)
+
 ![alt text](./images/recursion2.png)
 
 ## 8.1. Call Stack:

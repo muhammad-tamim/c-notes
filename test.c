@@ -1,22 +1,30 @@
 #include <stdio.h>
 
-int main() {
-    int n;
-    scanf("%d", &n);
+int main(){
+    char str1[100], str2[100];
 
-    for (int i = 1; i <= n; i++) {
-        for (int s = 1; s <= n - i; s++)
-            printf("  ");
-        for (int j = 1; j <= i; j++)
-            printf("* ");
-        printf("\n");
-    }
-    for (int i = n - 1; i >= 1; i--) {
-        for (int s = 1; s <= n - i; s++)
-            printf("  ");
-        for (int j = 1; j <= i; j++)
-            printf("* ");
-        printf("\n");
+    scanf("%s %s", str1, str2);
+
+    int i = 0;
+
+    while (1) {
+        if (str1[i] != str2[i]) {
+            if (str1[i] > str2[i]) {
+                printf("%s is greater\n", str1);
+            }
+            else {
+                printf("%s is smaller\n", str1);
+            }
+
+            break;
+        }
+
+        if (str1[i] == '\0') {
+            printf("Both strings are equal\n");
+            break;
+        }
+
+        i++;
     }
 
     return 0;
